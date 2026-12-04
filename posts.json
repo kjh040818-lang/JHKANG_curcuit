@@ -1,24 +1,5 @@
 [
   {
-    "id": "cell-library",
-    "cat": "digital",
-    "title": "GPDK090 기반 CMOS 표준 셀 라이브러리 설계",
-    "desc": "INV, NAND, NOR, XOR 셀의 설계 기준과 schematic–layout 검증 계획.",
-    "date": "2026-12-04",
-    "tags": [
-      "CMOS",
-      "GPDK090",
-      "Standard Cell"
-    ],
-    "body": "<h2>연구 목표</h2><p>동일한 물리 설계 규칙 안에서 여러 구동 강도의 CMOS 셀을 설계하고, 회로도와 레이아웃을 일관되게 관리한다.</p><h2>기본 설계 기준</h2><table><tbody><tr><th>항목</th><th>설계 기준</th></tr><tr><td>기준 PMOS/NMOS 폭 비율</td><td>2.27 : 1</td></tr><tr><td>목표 effective fanout</td><td>3.6</td></tr><tr><td>셀 높이</td><td>10 µm</td></tr><tr><td>PMOS finger width 상한</td><td>3.50 µm</td></tr><tr><td>P/N finger width 합계</td><td>≤ 5.00 µm</td></tr></tbody></table><p>이 값은 개별 연구의 설계 목표이며 모든 공정의 보편적 최적값을 의미하지 않는다.</p><h2>검증 계획</h2><p>DRC, LVS, transient simulation을 통해 물리적 적합성과 기능을 확인하고, 지연 및 면적을 비교한다.</p>",
-    "status": "published",
-    "sample": true,
-    "image": "",
-    "imageAlt": "GPDK090 기반 CMOS 표준 셀 라이브러리 설계",
-    "attachments": [],
-    "files": []
-  },
-  {
     "id": "add-sub",
     "cat": "layout",
     "title": "4-bit Add/Sub 회로 레이아웃 비교 연구",

@@ -10,9 +10,13 @@
       "GPDK090",
       "Standard Cell"
     ],
-    "body": "<h2>연구 목표</h2><p>동일한 물리 설계 규칙 안에서 여러 구동 강도의 CMOS 셀을 설계하고, 회로도와 레이아웃을 일관되게 관리한다.</p><h2>기본 설계 기준</h2><table><tr><th>항목</th><th>설계 기준</th></tr><tr><td>기준 PMOS/NMOS 폭 비율</td><td>2.27 : 1</td></tr><tr><td>목표 effective fanout</td><td>3.6</td></tr><tr><td>셀 높이</td><td>10 µm</td></tr><tr><td>PMOS finger width 상한</td><td>3.50 µm</td></tr><tr><td>P/N finger width 합계</td><td>≤ 5.00 µm</td></tr></table><p>이 값은 개별 연구의 설계 목표이며 모든 공정의 보편적 최적값을 의미하지 않는다.</p><h2>검증 계획</h2><p>DRC, LVS, transient simulation을 통해 물리적 적합성과 기능을 확인하고, 지연 및 면적을 비교한다.</p>",
+    "body": "<h2>연구 목표</h2><p>동일한 물리 설계 규칙 안에서 여러 구동 강도의 CMOS 셀을 설계하고, 회로도와 레이아웃을 일관되게 관리한다.</p><h2>기본 설계 기준</h2><table><tbody><tr><th>항목</th><th>설계 기준</th></tr><tr><td>기준 PMOS/NMOS 폭 비율</td><td>2.27 : 1</td></tr><tr><td>목표 effective fanout</td><td>3.6</td></tr><tr><td>셀 높이</td><td>10 µm</td></tr><tr><td>PMOS finger width 상한</td><td>3.50 µm</td></tr><tr><td>P/N finger width 합계</td><td>≤ 5.00 µm</td></tr></tbody></table><p>이 값은 개별 연구의 설계 목표이며 모든 공정의 보편적 최적값을 의미하지 않는다.</p><h2>검증 계획</h2><p>DRC, LVS, transient simulation을 통해 물리적 적합성과 기능을 확인하고, 지연 및 면적을 비교한다.</p>",
     "status": "published",
-    "sample": true
+    "sample": true,
+    "image": "",
+    "imageAlt": "GPDK090 기반 CMOS 표준 셀 라이브러리 설계",
+    "attachments": [],
+    "files": []
   },
   {
     "id": "add-sub",
@@ -28,7 +32,11 @@
     ],
     "body": "<h2>연구 질문</h2><p>서로 다른 논리 구현 방식이 동일한 4-bit 가감산 기능을 수행할 때, 면적과 지연 사이에는 어떤 trade-off가 나타나는가?</p><h2>비교 방법</h2><ul><li>동일한 입출력 조건과 부하를 사용한다.</li><li>레이아웃의 실제 bounding box를 기준으로 면적을 비교한다.</li><li>각 측정 경로의 worst delay를 비교한다.</li><li>DRC/LVS 결과와 시뮬레이션 조건을 함께 기록한다.</li></ul><h2>결과 기록</h2><p>실제 측정값과 레이아웃 이미지는 검토 후 추가할 예정이다. 현재 페이지에는 검증되지 않은 수치를 기재하지 않았다.</p>",
     "status": "published",
-    "sample": true
+    "sample": true,
+    "image": "",
+    "imageAlt": "4-bit Add/Sub 회로 레이아웃 비교 연구",
+    "attachments": [],
+    "files": []
   },
   {
     "id": "mos-opamp",
@@ -41,9 +49,13 @@
       "OP AMP",
       "PSpice"
     ],
-    "body": "<h2>설계 목표</h2><p>MOSFET을 사용하여 차동 입력단, 전압 증폭단, 출력단으로 이루어진 연산증폭기를 설계한다. 개방 루프 전압 이득과 입력 및 출력 저항을 주요 평가 지표로 삼는다.</p><h2>목표 사양</h2><table><tr><th>항목</th><th>목표</th></tr><tr><td>전원</td><td>±5 V 또는 ±10 V</td></tr><tr><td>개방 루프 이득</td><td>100,000–200,000 V/V</td></tr><tr><td>입력 저항</td><td>높게</td></tr><tr><td>출력 저항</td><td>낮게</td></tr></table><h2>시뮬레이션 계획</h2><p>DC operating point, AC response, transient response를 점검하고 폐루프 응용 회로에서 기능을 확인한다. 목표 사양은 실측 또는 시뮬레이션 결과가 아니다.</p>",
+    "body": "<h2>설계 목표</h2><p>MOSFET을 사용하여 차동 입력단, 전압 증폭단, 출력단으로 이루어진 연산증폭기를 설계한다. 개방 루프 전압 이득과 입력 및 출력 저항을 주요 평가 지표로 삼는다.</p><h2>목표 사양</h2><table><tbody><tr><th>항목</th><th>목표</th></tr><tr><td>전원</td><td>±5 V 또는 ±10 V</td></tr><tr><td>개방 루프 이득</td><td>100,000–200,000 V/V</td></tr><tr><td>입력 저항</td><td>높게</td></tr><tr><td>출력 저항</td><td>낮게</td></tr></tbody></table><h2>시뮬레이션 계획</h2><p>DC operating point, AC response, transient response를 점검하고 폐루프 응용 회로에서 기능을 확인한다. 목표 사양은 실측 또는 시뮬레이션 결과가 아니다.</p>",
     "status": "published",
-    "sample": true
+    "sample": true,
+    "image": "",
+    "imageAlt": "MOSFET 기반 3단 OP AMP 설계",
+    "attachments": [],
+    "files": []
   },
   {
     "id": "effective-fanout",
@@ -58,7 +70,11 @@
     ],
     "body": "<h2>연구 접근</h2><p>출력 부하부터 역으로 각 단계의 크기를 정하고, 목표 effective fanout을 3.6으로 설정한다. 실제 최적점은 논리 구조와 기생 성분에 따라 달라질 수 있다.</p><h2>물리 설계 제약</h2><ul><li>같은 게이트에서 PMOS와 NMOS finger 수를 일치시킨다.</li><li>NAND는 짝수 finger, XOR는 4의 배수 finger를 사용한다.</li><li>PMOS의 단일 finger 폭은 3.50 µm 이하로 제한한다.</li><li>PMOS와 NMOS의 finger 폭 합은 5.00 µm 이하로 유지한다.</li></ul><h2>평가 방법</h2><p>동일 조건의 시뮬레이션으로 worst delay와 면적을 비교하고, 목표 fanout과 실제 유효 fanout을 구분하여 기록한다.</p>",
     "status": "published",
-    "sample": true
+    "sample": true,
+    "image": "",
+    "imageAlt": "Effective Fanout 기반 트랜지스터 사이징",
+    "attachments": [],
+    "files": []
   },
   {
     "id": "rtl-flow",
@@ -73,7 +89,11 @@
     ],
     "body": "<h2>설계 단계</h2><ol><li>RTL 설계 및 기능 검증</li><li>논리 합성 및 타이밍 제약 설정</li><li>Floorplan 및 전원망 설계</li><li>Standard cell placement</li><li>Clock tree synthesis (CTS)</li><li>Routing</li><li>기생 성분 추출, STA 및 물리 검증</li><li>GDSII 생성</li></ol><h2>연구 기록 방향</h2><p>각 단계의 입력·출력 파일, 주요 제약, 검증 방법을 정리한다. 구체적인 절차는 사용 도구와 공정에 따라 달라진다.</p>",
     "status": "published",
-    "sample": true
+    "sample": true,
+    "image": "",
+    "imageAlt": "RTL-to-GDS 전체 설계 흐름 정리",
+    "attachments": [],
+    "files": []
   },
   {
     "id": "skill-automation",
@@ -88,7 +108,11 @@
     ],
     "body": "<h2>자동화 목적</h2><p>기준 셀을 복제하고 소자 폭, finger 수, 인스턴스 속성을 변경하여 여러 구동 강도의 셀을 생성한다.</p><h2>안전한 작업 절차</h2><ol><li>원본 셀과 작업 라이브러리를 분리한다.</li><li>이름과 크기 계산 규칙을 정의한다.</li><li>소량의 테스트 셀을 먼저 생성한다.</li><li>CDF 속성 및 schematic–layout 일치 여부를 확인한다.</li><li>검증 후 생성 범위를 확장한다.</li></ol><p>학교 서버의 계정, 라이선스 정보와 배포 제한이 있는 PDK 파일은 공개하지 않는다.</p>",
     "status": "published",
-    "sample": true
+    "sample": true,
+    "image": "",
+    "imageAlt": "Cadence SKILL을 이용한 셀 생성 자동화",
+    "attachments": [],
+    "files": []
   },
   {
     "id": "research-log",
@@ -102,6 +126,25 @@
     ],
     "body": "<h2>기록 양식</h2><ol><li>연구 목적 및 가설</li><li>도구 및 실험 조건</li><li>설계 방법</li><li>검증 결과 및 비교</li><li>한계 및 다음 실험</li></ol><p>실제 결과와 설계 목표를 분리하고, 외부 자료는 출처를 표시한다. 공유 권한이 없는 데이터와 개인 정보는 공개하지 않는다.</p>",
     "status": "published",
-    "sample": true
+    "sample": true,
+    "image": "",
+    "imageAlt": "개인 연구 기록 작성 원칙",
+    "attachments": [],
+    "files": []
+  },
+  {
+    "id": "post-mx8hfbsc-ujqmid",
+    "cat": "digital",
+    "title": "ㅇ",
+    "desc": "ㅇㅇ",
+    "date": "2026-12-04",
+    "tags": [],
+    "body": "ㅇㅇ",
+    "status": "published",
+    "sample": false,
+    "image": "",
+    "imageAlt": "ㅇ",
+    "attachments": [],
+    "files": []
   }
 ]

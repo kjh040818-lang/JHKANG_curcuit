@@ -3,7 +3,7 @@
     "id": "pcb-artwork-high-speed-routing",
     "cat": "pcb",
     "title": "PCB Artwork – Impedance, Length Tuning, Differential Pair 이해",
-    "desc": "OrCAD X 26.1을 활용한 4층 PCB 배치·배선 실습. 임피던스 제어와 길이·위상 보정, DRC 검증을 통해 고속 신호 배선의 기본 설계 흐름을 익혔다.",
+    "desc": "01 / 15 02 / 15 03 / 15 04 / 15 05 / 15 06 / 15 07 / 15 08 / 15 09 / 15 10 / 15 11 / 15 12 / 15 13 / 15 14 / 15 15 / 15",
     "date": "2026-12-08",
     "tags": [
       "PCB Artwork",
@@ -13,11 +13,11 @@
       "Differential Pair",
       "DRC"
     ],
-    "body": "<h2>01. 실습 목적</h2><p>기존 IC 회로 및 Layout 설계 경험을 바탕으로 칩 외부의 신호 전달 경로를 다루는 PCB 설계 환경을 경험하고자 하였다. Capture CIS에서 회로를 작성하고 OrCAD X PCB Editor에서 두 커넥터 사이의 신호 전달용 4층 PCB를 설계하였다.</p><h2>02. Impedance Design</h2><p>FR-4 기반 4층 Stack-up 및 GND 기준면을 설정하고 Field Solver를 이용해 단일 신호와 차동 신호의 임피던스를 계산하였다. 차동쌍은 최소 배선 간격 조건을 만족하도록 Gap을 확대하고 Width를 재조정하였다.</p><table><thead><tr><th>구분</th><th>목표</th><th>Width</th><th>Gap</th><th>계산값</th></tr></thead><tbody><tr><td>Single-ended</td><td>50 Ω</td><td>0.3336 mm</td><td>—</td><td>49.992 Ω</td></tr><tr><td>Differential Pair</td><td>100 Ω</td><td>0.2300 mm</td><td>0.2000 mm</td><td>102.97 Ω</td></tr></tbody></table><h2>03. Length Tuning &amp; Differential Pair</h2><p>Constraint Manager에서 배선 조건을 설정하고 차동쌍 및 단일 신호를 배선하였다. CLK 배선 길이를 58.42 mm에서 66.04 mm로 조정하여 목표 범위인 65–67 mm를 만족하였다. LINK_P/N의 Phase Tuning을 수행하였으며 최종 DRC 오류와 Waived Errors는 각각 0개였다.</p><h2>04. 고찰</h2><p>회로 입력, Footprint 설정, Stack-up, Constraint Manager, Routing 및 DRC에 이르는 PCB EDA 설계 흐름을 경험하였다. 임피던스는 계산값이며 실제 제작 및 SI 검증은 수행하지 않았다. DATA0/1 개별 길이와 P/N 길이 편차 및 비결합 구간 수치는 추가 기록이 필요하다.</p>",
+    "body": "<figure><img src=\"images/6f141b7e-bee6-4526-a756-53b8970fc022.webp\" alt=\"PPT Slide 01\"><figcaption>01 / 15</figcaption></figure><figure><img src=\"images/db423b09-3004-45d1-a31a-70e5c007401d.webp\" alt=\"PPT Slide 02\"><figcaption>02 / 15</figcaption></figure><figure><img src=\"images/4701062b-a83e-4326-9c96-4421de7e376c.webp\" alt=\"PPT Slide 03\"><figcaption>03 / 15</figcaption></figure><figure><img src=\"images/4b49dbaa-c0af-427e-be88-2305fb8836f6.webp\" alt=\"PPT Slide 04\"><figcaption>04 / 15</figcaption></figure><figure><img src=\"images/8eed7f5a-f06f-49c9-8e03-c0d90df6dc62.webp\" alt=\"PPT Slide 05\"><figcaption>05 / 15</figcaption></figure><figure><img src=\"images/7b592f1d-4e55-4597-9e80-c1dfab573a25.webp\" alt=\"PPT Slide 06\"><figcaption>06 / 15</figcaption></figure><figure><img src=\"images/8d7454f3-6c07-4270-84c5-f6174d43b34d.webp\" alt=\"PPT Slide 07\"><figcaption>07 / 15</figcaption></figure><figure><img src=\"images/66c25052-b146-47b2-bd3a-300a48f9d87b.webp\" alt=\"PPT Slide 08\"><figcaption>08 / 15</figcaption></figure><figure><img src=\"images/06fcc78c-aa41-4336-9e19-474407253c0e.webp\" alt=\"PPT Slide 09\"><figcaption>09 / 15</figcaption></figure><figure><img src=\"images/1180e7b7-4394-47d8-951f-c2befa2513f0.webp\" alt=\"PPT Slide 10\"><figcaption>10 / 15</figcaption></figure><figure><img src=\"images/a382173b-1650-4aa6-995b-47d85a53e98c.webp\" alt=\"PPT Slide 11\"><figcaption>11 / 15</figcaption></figure><figure><img src=\"images/fc659a11-e385-4d48-9803-bb7e53a9df1a.webp\" alt=\"PPT Slide 12\"><figcaption>12 / 15</figcaption></figure><figure><img src=\"images/061b41d2-2c13-4992-9039-25b0a701c33e.webp\" alt=\"PPT Slide 13\"><figcaption>13 / 15</figcaption></figure><figure><img src=\"images/4b49c6b2-b448-4d4a-9f13-02571258c486.webp\" alt=\"PPT Slide 14\"><figcaption>14 / 15</figcaption></figure><figure><img src=\"images/de26fd0e-4f38-42c4-ae22-5ac2a5101be6.webp\" alt=\"PPT Slide 15\"><figcaption>15 / 15</figcaption></figure>",
     "status": "published",
     "sample": false,
-    "image": "",
-    "imageAlt": "High-Speed PCB Design",
+    "image": "images/5a012e46-19a1-4a8c-9101-fc3c03e4dff8.webp",
+    "imageAlt": "PCB Artwork – Impedance, Length Tuning, Differential Pair 이해",
     "attachments": [],
     "files": []
   }

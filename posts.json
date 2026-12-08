@@ -2,7 +2,7 @@
   {
     "id": "pcb-artwork-high-speed-routing",
     "cat": "pcb",
-    "title": "PCB Artwork – Impedance, Length Tuning, Differential Pair 이해",
+    "title": "Impedance, Length Tuning, Differential Pair 이해",
     "desc": "",
     "date": "2026-12-08",
     "tags": [],
@@ -10,7 +10,7 @@
     "status": "published",
     "sample": false,
     "image": "images/5a012e46-19a1-4a8c-9101-fc3c03e4dff8.webp",
-    "imageAlt": "PCB Artwork – Impedance, Length Tuning, Differential Pair 이해",
+    "imageAlt": "Impedance, Length Tuning, Differential Pair 이해",
     "attachments": [],
     "files": []
   }

@@ -52,7 +52,7 @@ function nav(){
 }
 function card(a){return `<a class="post" href="#article/${a.id}">${thumb(a)}<h2>${esc(a.title)}</h2><p>${esc(a.desc)}</p><div class="meta"><span class="cat">${esc(cat(a.cat)[1])}</span><span class="dot">·</span><time datetime="${a.date}">${a.date.replaceAll('-','.')}</time><span class="dot">·</span><span>${a.sample?'연구 초안':a.status==='published'?'공개':'초안'}</span></div></a>`}
 function list(title,items,crumb){let sorted=[...items].sort((a,b)=>b.date.localeCompare(a.date));let pages=Math.max(1,Math.ceil(sorted.length/perPage));page=Math.min(page,pages);return `<div class="list-head"><div><div class="crumb">${esc(crumb)}</div><h1>${esc(title)} <small>(${items.length})</small></h1></div><span class="sort">최신순</span></div>${items.length?`<div class="grid">${sorted.slice((page-1)*perPage,page*perPage).map(card).join('')}</div><div class="pager">${Array.from({length:pages},(_,i)=>i+1===page?`<span>${page}</span>`:`<button class="pagination-button" data-page="${i+1}">${i+1}</button>`).join('')}</div>`:'<div class="empty"><span class="empty-title">A new archive begins.</span>등록된 연구 게시글이 없습니다.</div>'}`}
-function read(a){return `<article class="paper"><a class="back" href="#category/${a.cat}">← ${esc(cat(a.cat)[1])} 목록</a><div class="crumb" style="margin-top:20px">${esc(groupOf(a.cat).name)} / ${esc(cat(a.cat)[1])}</div><h1>${esc(a.title)}</h1><div class="meta">${esc(a.date)} · ${a.sample||a.status!=='published'?'연구 노트 초안':'연구 노트'} · ${a.tags.map(esc).join(' / ')}</div>${thumb(a)}<p>${esc(a.desc)}</p>${a.sample||a.status!=='published'?'<div class="notice">연구 노트 초안입니다. 실제 측정 결과 및 이미지 공개 권한을 확인하세요.</div>':''}${safeBody(a.body)}${(a.attachments||[]).filter(x=>safeImage(x.src)).map(x=>`<figure><img src="${esc(x.src)}" alt="${esc(x.caption||a.title)}"><figcaption>${esc(x.caption)}</figcaption></figure>`).join('')}</article>`}
+function read(a){return `<article class="paper"><a class="back" href="#category/${a.cat}">← ${esc(cat(a.cat)[1])} 목록</a><div class="crumb" style="margin-top:20px">${esc(groupOf(a.cat).name)} / ${esc(cat(a.cat)[1])}</div><h1>${esc(a.title)}</h1><div class="meta">${esc(a.date)} · ${a.sample||a.status!=='published'?'연구 노트 초안':'연구 노트'} · ${a.tags.map(esc).join(' / ')}</div>${a.body.includes('alt="PPT Slide 01"')?'':thumb(a)+'<p>'+esc(a.desc)+'</p>'}${a.sample||a.status!=='published'?'<div class="notice">연구 노트 초안입니다. 실제 측정 결과 및 이미지 공개 권한을 확인하세요.</div>':''}${safeBody(a.body)}${(a.attachments||[]).filter(x=>safeImage(x.src)).map(x=>`<figure><img src="${esc(x.src)}" alt="${esc(x.caption||a.title)}"><figcaption>${esc(x.caption)}</figcaption></figure>`).join('')}</article>`}
 function render(){let route=location.hash.slice(1)||'home',id=route.split('/')[1],out; if(route==='admin'){out=editorMarkup()}else if(route.startsWith('saved/')){let a=working.find(x=>x.id===id);out=a?savedPostMarkup(a):'<div class="empty">이 브라우저에 저장된 글이 없습니다. <a href="#admin">관리자 글쓰기</a></div>'}else if(route==='search'){let q=query.toLowerCase();out=list('검색 결과: '+query,articles.filter(a=>[a.title,a.desc,a.body,...a.tags,cat(a.cat)[1]].join(' ').toLowerCase().includes(q)),'Search')}else if(route.startsWith('category/')){let g=group(id),c=cat(id);out=list(g?.name||c?.[1]||'All',articles.filter(a=>matches(a,g||c?id:'all')),g?'Category':c?groupOf(id).name:'Category')}else if(route.startsWith('article/')){let a=articles.find(a=>a.id===id);out=a?read(a):'<div class="empty">글을 찾을 수 없습니다. <a href="#home">홈으로</a></div>'}else if(route==='projects'){out=list('Research Projects',articles.filter(a=>['cell-library','add-sub','mos-opamp'].includes(a.id)),'Projects')}else if(route==='about'){out=aboutMarkup()}else{out=archiveHero()+list('All Posts',articles,'Research Archive')}$('main').innerHTML=out+'<footer class="footer"><span>© 2026 jhkang_curcuit</span><a href="#about">About Me</a></footer>';document.querySelectorAll('.side a').forEach(a=>{let active=a.getAttribute('href')==='#'+route;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page=Number(b.dataset.page);render();window.scrollTo(0,0)});if(route==='admin')bindAdmin();if(route.startsWith('saved/'))bindSavedPost(id);document.title=(route==='home'?'':$('main').querySelector('h1')?.textContent+' | ')+'jhkang_curcuit'}
 function closeMenu(){$('sidebar').classList.remove('open');$('menu').setAttribute('aria-expanded','false')} $('menu').onclick=()=>{$('menu').setAttribute('aria-expanded',String($('sidebar').classList.toggle('open')))};function theme(t){document.documentElement.dataset.theme=t;$('theme').textContent=t==='dark'?'☀':'☾';$('theme').setAttribute('aria-label',t==='dark'?'라이트 모드 전환':'다크 모드 전환');try{localStorage.setItem('jhkang-curcuit-theme',t)}catch{}}let saved;try{saved=localStorage.getItem('jhkang-curcuit-theme')}catch{}theme(saved==='dark'?'dark':'light');$('theme').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark');$('search').addEventListener('input',e=>{query=e.target.value.trim();page=1;if(location.hash==='#search'&&query)render();else location.hash=query?'search':'home'});document.addEventListener('keydown',e=>{if(e.key==='/'&&!document.activeElement?.isContentEditable&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){e.preventDefault();$('search').focus()}if(e.key==='Escape'){closeMenu();$('search').blur()}});window.addEventListener('hashchange',()=>{if(busy){if(location.hash!=='#admin')location.hash='admin';return}if(location.hash==='#admin'&&$('post-form'))return;if($('post-form')&&location.hash!=='#admin'&&dirty){if(!confirm('저장하지 않은 변경을 버릴까요?')){location.hash='admin';return}dirty=false}page=1;if(location.hash!=='#search'){query='';$('search').value=''}closeMenu();render();window.scrollTo(0,0)});
 const LOCAL=location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname);
@@ -205,6 +205,39 @@ const profileOrigBind=bindAdmin;
 bindAdmin=function(){profileOrigBind();profileVersion++;profileFill(profileDraft);for(let k of ['name','headline','intro','research','about'])$('profile-'+k).addEventListener('input',profilePreview);$('profile-file').onchange=async e=>{let f=e.target.files[0],version=++profileVersion;if(!f)return;try{let data=await prepareProfilePhoto(f);if(version!==profileVersion||!$('profile-file'))return;profilePhoto=data;profilePreview();profileState('사진 미리보기 완료. 임시 저장 또는 공개 반영을 누르세요.')}catch(err){profileState(err.message,true)}finally{if($('profile-file'))$('profile-file').value=''}};$('profile-remove').onclick=()=>{profileVersion++;profilePhoto='';profilePreview()};$('profile-save').onclick=()=>{let ok=saveProfileDraft();profileState(ok?'프로필 임시 저장 완료. 방문자에게는 아직 공개되지 않습니다.':'저장 공간이 부족합니다.',!ok)};$('profile-publish').onclick=publishProfile;$('profile-reset').onclick=()=>{if(confirm('편집 중인 프로필을 현재 공개 내용으로 되돌릴까요?')){profileVersion++;profileDraft={...publicProfile};profileBaseline={...publicProfile};profileFill(profileDraft);saveProfileDraft();profileState('공개 프로필을 불러왔습니다.')}}};
 function archiveHero(){return '<section class="archive-hero"><div class="archive-kicker">Independent research archive</div><h1>jhkang_curcuit</h1><p class="archive-subtitle">Semiconductor / Circuit Design / Research Notes</p><div class="archive-issue">EST. 2026 &nbsp; — &nbsp; VOL. 01</div></section>'}
 function aboutMarkup(){let p=publicProfile;return '<article class="paper"><div class="crumb">ABOUT / RESEARCHER</div>'+(p.photo?'<img class="about-portrait" src="'+esc(p.photo)+'" alt="'+esc(p.name)+' 프로필 사진">':'')+'<h1>'+esc(p.name)+'</h1><p class="about-copy">'+esc(p.headline)+'</p><h2>About Me</h2><p class="about-copy">'+esc(p.about||p.intro)+'</p><h2>Research fields</h2><p class="about-copy">'+esc(p.research)+'</p></article>'}
+
+/* Import pre-rendered full-resolution PPT pages in one operation. */
+const slidePageBind=bindAdmin;
+bindAdmin=function(){
+ slidePageBind();
+ const toolbar=document.querySelector('.blog-toolbar');
+ if(!toolbar)return;
+ const button=document.createElement('button'),input=document.createElement('input');
+ button.type='button';button.textContent='PPT 페이지 일괄 등록';button.id='slide-pages-import';
+ input.type='file';input.accept='.json,application/json';input.hidden=true;
+ toolbar.append(button,input);button.onclick=()=>input.click();
+ input.onchange=async()=>{
+  const file=input.files[0];input.value='';if(!file||busy)return;
+  const epoch=blogEpoch;
+  try{
+   if(file.size>4500000)throw Error('페이지 등록 파일은 4.5 MB 이하로 준비하세요.');
+   const pack=JSON.parse(await file.text());
+   if(epoch!==blogEpoch)return;
+   if(pack.format!=='jhkang-slide-pages-v1'||!Array.isArray(pack.pages)||!pack.pages.length||pack.pages.length>100)throw Error('지원하지 않는 PPT 페이지 등록 파일입니다.');
+   const pages=pack.pages;
+   if(!pages.every((p,i)=>p.page===i+1&&typeof p.src==='string'&&/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(p.src)))throw Error('페이지 순서 또는 이미지 형식을 확인하세요.');
+   if(!confirm('기존 본문을 PPT '+pages.length+'페이지 이미지로 교체할까요? 제목과 카테고리는 유지됩니다.'))return;
+   $('blog-body').innerHTML=safeBody(pages.map((p,i)=>'<figure><img src="'+esc(p.src)+'" alt="PPT Slide '+String(i+1).padStart(2,'0')+'"><figcaption>'+String(i+1).padStart(2,'0')+' / '+pages.length+'</figcaption></figure>').join(''));
+   $('post-desc').value='PPT 원본 페이지 · '+pages.length+'장';
+   cover=pages[0].src;
+   attachments=[];
+   drawPictures();
+   dirty=true;
+   drawInlineMedia();
+   blogState(pages.length+'페이지 등록 완료. 저장 및 공개 게시를 누르세요.');
+  }catch(e){blogState('페이지 등록 실패: '+e.message)}
+ };
+};
 
 boot();
 </script></body></html>

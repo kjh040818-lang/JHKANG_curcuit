@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "id": "pcb-artwork-high-speed-routing",
+    "cat": "pcb",
+    "title": "PCB Artwork – Impedance, Length Tuning, Differential Pair 이해",
+    "desc": "OrCAD X 26.1을 활용한 4층 PCB 배치·배선 실습. 임피던스 제어와 길이·위상 보정, DRC 검증을 통해 고속 신호 배선의 기본 설계 흐름을 익혔다.",
+    "date": "2026-12-08",
+    "tags": [
+      "PCB Artwork",
+      "OrCAD X",
+      "Impedance",
+      "Length Tuning",
+      "Differential Pair",
+      "DRC"
+    ],
+    "body": "<h2>01. 실습 목적</h2><p>기존 IC 회로 및 Layout 설계 경험을 바탕으로 칩 외부의 신호 전달 경로를 다루는 PCB 설계 환경을 경험하고자 하였다. Capture CIS에서 회로를 작성하고 OrCAD X PCB Editor에서 두 커넥터 사이의 신호 전달용 4층 PCB를 설계하였다.</p><h2>02. Impedance Design</h2><p>FR-4 기반 4층 Stack-up 및 GND 기준면을 설정하고 Field Solver를 이용해 단일 신호와 차동 신호의 임피던스를 계산하였다. 차동쌍은 최소 배선 간격 조건을 만족하도록 Gap을 확대하고 Width를 재조정하였다.</p><table><thead><tr><th>구분</th><th>목표</th><th>Width</th><th>Gap</th><th>계산값</th></tr></thead><tbody><tr><td>Single-ended</td><td>50 Ω</td><td>0.3336 mm</td><td>—</td><td>49.992 Ω</td></tr><tr><td>Differential Pair</td><td>100 Ω</td><td>0.2300 mm</td><td>0.2000 mm</td><td>102.97 Ω</td></tr></tbody></table><h2>03. Length Tuning &amp; Differential Pair</h2><p>Constraint Manager에서 배선 조건을 설정하고 차동쌍 및 단일 신호를 배선하였다. CLK 배선 길이를 58.42 mm에서 66.04 mm로 조정하여 목표 범위인 65–67 mm를 만족하였다. LINK_P/N의 Phase Tuning을 수행하였으며 최종 DRC 오류와 Waived Errors는 각각 0개였다.</p><h2>04. 고찰</h2><p>회로 입력, Footprint 설정, Stack-up, Constraint Manager, Routing 및 DRC에 이르는 PCB EDA 설계 흐름을 경험하였다. 임피던스는 계산값이며 실제 제작 및 SI 검증은 수행하지 않았다. DATA0/1 개별 길이와 P/N 길이 편차 및 비결합 구간 수치는 추가 기록이 필요하다.</p>",
+    "status": "published",
+    "sample": false,
+    "image": "",
+    "imageAlt": "High-Speed PCB Design",
+    "attachments": [],
+    "files": []
+  }
+]

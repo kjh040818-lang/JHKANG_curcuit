@@ -117,7 +117,48 @@ async function pptText(f){
  if(!ordered.length)ordered=[...entries.values()].filter(e=>/^ppt\/slides\/slide\d+\.xml$/.test(e.name)).sort((a,b)=>Number(a.name.match(/(\d+)\.xml/)[1])-Number(b.name.match(/(\d+)\.xml/)[1]));
  if(ordered.length>300)throw Error('슬라이드는 300장 이하로 나누어 주세요.');let slides=[];for(let e of ordered){let doc=await xml(e),ns='http://schemas.openxmlformats.org/drawingml/2006/main';slides.push([...doc.getElementsByTagNameNS(ns,'p')].map(p=>[...p.getElementsByTagNameNS(ns,'t')].map(t=>t.textContent).join('')).filter(t=>t.trim()))}return slides
 }
-async function blogDocs(files){let epoch=blogEpoch;for(let f of files){try{let ext=fileExt(f.name);if(!ext||f.size>20*1024*1024)throw Error('PPT/PPTX/PDF 파일당 20 MB 이하만 지원합니다.');let src=await binaryData(f);if(epoch!==blogEpoch)return;blogFiles.push({name:f.name,size:f.size,src});dirty=true;drawBlogFiles();if(ext==='pptx'){blogState('슬라이드 텍스트를 읽는 중…');try{let slides=await pptText(f);if(epoch!==blogEpoch)return;if(slides.length&&confirm('PPTX '+slides.length+'장의 텍스트를 본문에 삽입할까요? 사진과 도형은 원본에 보존됩니다.')){putBlog('<h2>'+esc(f.name.replace(/\.pptx$/i,''))+'</h2>'+slides.map((p,i)=>'<h3>Slide '+(i+1)+'</h3>'+(p.length?p.map(t=>'<p>'+esc(t)+'</p>').join(''):'<p>텍스트 없음 — 원본 자료 참조</p>')).join(''));blogState(slides.length+'장 텍스트 삽입 완료. 내용을 검토하세요.')}else blogState('PPT 원본을 첨부했습니다.')}catch(e){blogState('원본 첨부 완료. 텍스트 추출 실패: '+e.message)}}else blogState('원본 파일을 첨부했습니다.');}catch(e){blogState(e.message)}}}
+async function blogDocs(files){
+ if(busy)return;
+ const epoch=blogEpoch;
+ for(const f of files){
+  try{
+   const ext=fileExt(f.name);
+   if(!ext||f.size>20*1024*1024)throw Error('PPT/PPTX/PDF 파일당 20 MB 이하만 지원합니다.');
+   let src;
+   if(connection){
+    if(!confirm('이 파일을 GitHub 저장소에 업로드할까요? 공개 저장소인 경우 게시글 공개 전에도 파일에 접근할 수 있습니다.'))continue;
+    const c=connection;
+    busy=true;
+    try{
+     blogState('원본 파일 업로드 중… '+f.name);
+     const data=await binaryData(f);
+     if(epoch!==blogEpoch||connection!==c)throw Error('편집 화면 또는 연결이 변경되었습니다.');
+     const path='files/'+crypto.randomUUID()+'.'+ext;
+     await gh(path,'PUT',{message:'Add research document: '+f.name,content:data.split(',')[1],branch:c.branch});
+     src=path;
+    }finally{busy=false}
+   }else{
+    if(f.size>2*1024*1024){
+     blogState('대용량 파일은 GitHub 저장소를 먼저 연결한 후 다시 선택하세요. 기존 편집 내용은 저장한 뒤 연결하세요.');
+     continue;
+    }
+    src=await binaryData(f);
+   }
+   if(epoch!==blogEpoch)return;
+   blogFiles.push({name:f.name,size:f.size,src});
+   dirty=true;drawBlogFiles();
+   blogState('PPT/PDF 원본 첨부 완료. 저장 및 공개 게시를 누르세요.');
+   if(ext==='pptx'&&confirm('원본 PPTX를 첨부했습니다. 슬라이드 텍스트도 본문에 추가할까요? (원본 페이지 이미지를 유지하려면 취소)')){
+    try{
+     const slides=await pptText(f);
+     if(epoch!==blogEpoch)return;
+     if(slides.length)putBlog('<h2>'+esc(f.name.replace(/\.pptx$/i,''))+'</h2>'+slides.map((p,i)=>'<h3>Slide '+(i+1)+'</h3>'+(p.length?p.map(t=>'<p>'+esc(t)+'</p>').join(''):'<p>텍스트 없음 — 원본 자료 참조</p>')).join(''));
+     blogState('원본 첨부 및 텍스트 삽입 완료.');
+    }catch(e){blogState('원본 첨부 완료. 텍스트 추출 실패: '+e.message)}
+   }
+  }catch(e){blogState('첨부 실패: '+e.message)}
+ }
+}
 async function blogOCR(f){let epoch=blogEpoch,src=await readImage(f);if(epoch!==blogEpoch)return;let result=await new Promise((resolve,reject)=>{let frame=document.createElement('iframe');frame.setAttribute('sandbox','allow-scripts');frame.style.display='none';let timer,done=false;function finish(error,value){if(done)return;done=true;clearTimeout(timer);window.removeEventListener('message',handler);frame.remove();if(error)reject(Error(error));else resolve(value)}function handler(e){if(e.source!==frame.contentWindow||e.data?.channel!=='research-ocr-v1')return;if(e.data.type==='ready')frame.contentWindow.postMessage({channel:'research-ocr-v1',image:src},'*');else if(e.data.type==='progress'&&epoch===blogEpoch)blogState('사진 글자 인식 중: '+Math.round((e.data.progress||0)*100)+'%');else if(e.data.type==='result')finish(null,String(e.data.text||''));else if(e.data.type==='error')finish(String(e.data.message||'OCR 오류'))}window.addEventListener('message',handler);timer=setTimeout(()=>finish('OCR 시간 초과. 다시 시도하세요.'),180000);frame.src='./ocr.html';document.body.append(frame)});if(epoch!==blogEpoch)return;if(!result.trim())throw Error('인식한 글자가 없습니다.');putBlog(textHtml(result));blogState('사진 글자를 본문에 삽입했습니다. 수식과 숫자 인식 결과는 직접 검토하세요.')}
 async function uploadBlog(a){let doc=new DOMParser().parseFromString(a.body,'text/html');for(let img of doc.body.querySelectorAll('img')){let src=safeImage(img.getAttribute('src'));if(src.startsWith('data:'))img.setAttribute('src',await uploadImage(src))}a.body=safeBody(doc.body.innerHTML);for(let f of a.files||[]){if(!f.src.startsWith('data:'))continue;let name='files/'+crypto.randomUUID()+'.'+fileExt(f.name);await gh(name,'PUT',{message:'Add research document',content:f.src.split(',')[1],branch:connection.branch});f.src=name}}
 bindAdmin=function(){origBind();let e=$('blog-body');if(connection){$('gh-owner').value=connection.owner;$('gh-repo').value=connection.repo;$('gh-branch').value=connection.branch}e.addEventListener('keyup',rememberBlog);e.addEventListener('mouseup',rememberBlog);e.addEventListener('input',()=>{dirty=true;rememberBlog()});e.addEventListener('paste',ev=>{ev.preventDefault();rememberBlog();let imgs=[...ev.clipboardData.files].filter(f=>f.type.startsWith('image/'));if(imgs.length)blogImages(imgs);else putBlog(ev.clipboardData.getData('text/html')||textHtml(ev.clipboardData.getData('text/plain')))});e.addEventListener('dragover',ev=>ev.preventDefault());e.addEventListener('drop',ev=>{ev.preventDefault();let range=document.caretRangeFromPoint?.(ev.clientX,ev.clientY);if(range&&e.contains(range.commonAncestorContainer))blogRange=range;let files=[...ev.dataTransfer.files],imgs=files.filter(f=>f.type.startsWith('image/')),docs=files.filter(f=>fileExt(f.name));if(imgs.length)blogImages(imgs);if(docs.length)blogDocs(docs);if(!files.length)putBlog(textHtml(ev.dataTransfer.getData('text/plain')))});document.querySelectorAll('.blog-toolbar button').forEach(b=>b.onmousedown=ev=>ev.preventDefault());document.querySelectorAll('[data-blog-cmd]').forEach(b=>b.onclick=()=>{focusBlog();document.execCommand(b.dataset.blogCmd,false,b.dataset.arg||null);dirty=true;rememberBlog()});
